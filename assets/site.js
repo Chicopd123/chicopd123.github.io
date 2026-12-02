@@ -197,9 +197,11 @@
       CHICO.radio.map(function (r) { return macroRow(r[0], r[1]); }));
     CHICO.violations.forEach(function (g) {
       html += macroGroup(g.id, g.tone, g.title + " — " + g.minutes + " min", g.blurb,
-        g.items.map(function (i) {
-          return macroRow(CHICO.violationMacro(g, i), (i[4] ? i[4].toUpperCase() + ". " : "") + i[2]);
-        }));
+        g.items.reduce(function (rows, i) {
+          var extra = (CHICO.extraMacros && CHICO.extraMacros[i[0]]) || [];
+          return rows.concat([macroRow(CHICO.violationMacro(g, i), (i[4] ? i[4].toUpperCase() + ". " : "") + i[2])],
+            extra.map(function (x) { return macroRow(x[0], x[1]); }));
+        }, []));
     });
     root.innerHTML = html;
   }

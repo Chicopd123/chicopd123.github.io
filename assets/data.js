@@ -119,6 +119,14 @@ CHICO.violations = [
   }
 ];
 
+/* Extra macros shown on the Macros page straight after a violation's own macro.
+   violation code: [[macro text, note under it], ...] */
+CHICO.extraMacros = {
+  "1.5": [
+    ["/me ISSUE 1.5.1 THEFT OR ATTEMPTED THEFT OF PRIVATE PROPERTY {+20MIN} FELONY", "When someone robs or attempts to rob an ATM machine."]
+  ]
+};
+
 CHICO.violationMacro = function (group, item) {
   return "/me ISSUE " + item[0] + " " + item[1] + " [+" + group.minutes + "MIN]";
 };
