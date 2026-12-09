@@ -571,7 +571,8 @@
     function missing() { v.hidden = true; $(".rp-missing", v.parentNode).hidden = false; }
     if (src) src.addEventListener("error", missing);
     v.addEventListener("error", missing);
-    if (v.networkState === 3) missing();
+    /* Checked a moment later: while the page is still loading, a good video also reports "no source". */
+    setTimeout(function () { if (v.networkState === 3) missing(); }, 2500);
   });
 
   var close = $("#manual-close");

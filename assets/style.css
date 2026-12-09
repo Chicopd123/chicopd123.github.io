@@ -958,3 +958,46 @@ a.bento-guides:hover .bento-guides-imgs img:nth-child(3) { transform: rotate(4de
   #site-nav .nav-more-menu a { padding: .85rem .75rem; }
 }
 @media (max-width: 64em) { #site-nav { background: #080d19; box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .7); } }
+
+/* ---------------------------------------------------------------- Mandatory rules (RP Videos page) */
+.must { padding: 1.5rem 0 3.5rem; border-top: 1px solid var(--line); margin-top: 1rem; }
+.must-head { max-width: 46rem; padding-top: 2rem; margin-bottom: 1.75rem; }
+.must-head h2 { position: relative; padding-bottom: .8rem; margin-bottom: 1rem; }
+.must-head h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3.5rem; height: 3px; border-radius: 3px; background: var(--gold); box-shadow: 0 0 1rem var(--gold); }
+.must-head > p:last-child { color: var(--muted); margin: 0; }
+.must-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.must-card { position: relative; overflow: hidden; padding: 1.4rem 1.4rem 1.3rem; background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 9%, var(--panel)), var(--panel) 60%); border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent); border-radius: var(--r); }
+.must-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--tone); }
+.must-card header { display: flex; align-items: center; gap: .8rem; margin-bottom: .9rem; }
+.must-card h3 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); color: var(--text); margin: 0; }
+.must-num { flex: none; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%; background: var(--tone); color: #0b0f19; font: 800 1.25rem/1 var(--display); }
+.must-card ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+.must-card li { margin-bottom: .55rem; }
+.must-card li::marker { color: var(--tone); }
+.must-card li strong { color: var(--text); }
+.must-card .macro { margin: 1rem 0 0; }
+.must-codes { display: grid; gap: .5rem; margin-top: 1rem; }
+.must-codes > span { display: flex; align-items: center; gap: .8rem; padding: .6rem .8rem; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--muted); font-size: .95rem; }
+.must-codes b { flex: none; min-width: 5.6rem; color: var(--tone); font: 800 1.2rem/1 var(--display); letter-spacing: .03em; }
+.must-example { margin: 1rem 0 0; padding: .7rem .9rem; background: var(--bg-2); border: 1px dashed color-mix(in srgb, var(--tone) 50%, transparent); border-radius: var(--r-sm); color: var(--text); }
+.must-example span { display: block; margin-bottom: .2rem; color: var(--tone); font: 700 .85rem/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.must-quiz { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 1.1rem; padding: 1.3rem 1.4rem; background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 14%, var(--panel)), var(--panel)); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: var(--r); }
+.must-quiz h3 { margin: 0 0 .25rem; color: var(--gold); }
+.must-quiz p { margin: 0; color: var(--muted); }
+.must-quiz .btn { flex: none; }
+@media (max-width: 56em) {
+  .must-grid { grid-template-columns: minmax(0, 1fr); }
+  .must-quiz { flex-direction: column; align-items: stretch; text-align: left; }
+  .must-quiz .btn { justify-content: center; }
+}
+.must-macro { margin-top: 1rem; }
+.must-defs > span { align-items: flex-start; }
+.must-defs b { min-width: 2.9rem; padding-top: .15rem; }
+.must-defs strong { color: var(--text); }
+.must-pd6 { display: flex; align-items: center; gap: 1.2rem; margin-top: 1.1rem; padding: 1.3rem 1.4rem; background: linear-gradient(135deg, color-mix(in srgb, var(--red) 15%, var(--panel)), var(--panel)); border: 1px solid color-mix(in srgb, var(--red) 45%, transparent); border-radius: var(--r); }
+.must-pd6-tag { flex: none; padding: .55rem .9rem; border-radius: var(--r-sm); background: var(--red); color: #1a0705; font: 800 1.6rem/1 var(--display); letter-spacing: .04em; }
+.must-pd6 h3 { margin: 0 0 .25rem; color: var(--text); }
+.must-pd6 p { margin: 0; color: var(--muted); }
+.must-pd6 p strong { color: var(--text); }
+.must-pd6 a { color: var(--red); white-space: nowrap; }
+@media (max-width: 36em) { .must-pd6 { flex-direction: column; align-items: flex-start; } }

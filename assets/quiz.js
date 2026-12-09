@@ -34,8 +34,10 @@
       why: "Police vehicles are government property, so damaging one on purpose is 2.1." },
     { text: "A player smashes up another civilian's car on purpose, then tells them they're going to kill them.", codes: ["2.2", "2.5"],
       why: "Damaging a civilian's car is 2.2. A serious threat to kill someone is 2.5." },
-    { text: "On Floor 1, you tell a person not to go past the metal detector. They walk past it anyway.", codes: ["3.2", "1.7"],
-      why: "Ignoring your order is disobeying a lawful order (3.2), and going past the metal detector into a restricted area is trespassing (1.7)." },
+    { text: "On Floor 1, you give a person the green zone warning and ask them to go back. They walk past the metal detector anyway.", codes: ["3.2", "1.7"],
+      why: "Going past the metal detector after being asked to go back is trespassing (1.7). Because the warning was given, it is also disobeying a lawful order (3.2)." },
+    { text: "On Floor 1, a person is asked to go back but nobody gives them the warning. They walk past the metal detector anyway.", codes: ["1.7"],
+      why: "Going past the metal detector after being asked to go back is 1.7. A 3.2 is only added if you or another officer gave them the warning." },
     { text: "A player is blocking the entrance to the PD garage.", codes: ["1.1"],
       why: "Blocking the PD garage entrance is taking control of a state facility, so it's 1.1." },
     { text: "A player steals a civilian's car.", codes: ["1.5"],
@@ -54,8 +56,8 @@
       why: "The threat to get money is extortion (2.7), and smashing the civilian's car is damage to private property (2.2)." },
     { text: "A player is blocking the entrance to the PD garage. You order them to move and they refuse.", codes: ["1.1", "3.2"],
       why: "Blocking the PD garage is 1.1, and refusing your order to move is disobeying a lawful order (3.2)." },
-    { text: "On Floor 1, a person walks past the metal detector after you told them not to, then insults you.", codes: ["3.2", "1.7", "2.6"],
-      why: "Ignoring your order is 3.2, going past the metal detector is 1.7, and insulting an on-duty officer is 2.6." },
+    { text: "On Floor 1, a person walks past the metal detector after you gave them the warning and asked them to go back, then insults you.", codes: ["3.2", "1.7", "2.6"],
+      why: "Going past the metal detector is 1.7, the warning was given so it is also 3.2, and insulting an on-duty officer is 2.6." },
     { text: "On a traffic stop, the driver refuses to show their licence and keeps calling you names.", codes: ["3.6", "2.6"],
       why: "Refusing to show a licence is 3.6, and insulting an on-duty officer is 2.6." },
     { text: "A driver runs a red light and hits a pedestrian, who survives.", codes: ["3.4", "1.8"],
@@ -104,6 +106,35 @@
     { cat: "Ranks", q: "Who teaches RP1 and RP2?", o: ["Lieutenants and Captains", "Recruits", "First Sergeants", "Nobody, you teach yourself"], why: "Lieutenants teach RP1 and RP2, and Captains can do the same." },
     { cat: "Ranks", q: "Which rank can approve vacations (time off)?", o: ["Deputy Federal General", "Sergeant Major", "Lieutenant", "Major"], why: "The Deputy Federal General can promote, fire and approve vacations." },
     { cat: "Ranks", q: "Which rank is rank 13, the top of the chain?", o: ["Chief Federal General", "Colonel General", "Deputy Federal General", "Major General"], why: "The Chief Federal General is rank 13, above everyone." }
+  ];
+
+  /* ---------- Badge rules: the mandatory rules once you get your badge. The first option is the right one. ---------- */
+  var BADGE = [
+    { cat: "Floor 1", q: "Floor 1 is a green zone. What must you do before you tase someone there?", o: ["Give them the green zone warning macro", "Nothing, just tase them", "Cuff them first", "Call Code 4"], why: "Always give the warning macro that it is the green zone before you tase." },
+    { cat: "Floor 1", q: "When should you use your taser on Floor 1?", o: ["Only when you genuinely have to, after trying to RP it out", "As soon as someone walks in", "Whenever someone argues with you", "Never, tasers are banned on Floor 1"], why: "Only tase when you genuinely have to. Try to roleplay it out first." },
+    { cat: "Floor 1", q: "Someone on Floor 1 is being difficult but is not a danger. What do you try first?", o: ["Roleplay it out and give the warning", "Tase them straight away", "Give them a 1.11", "Leave PD"], why: "Try to RP it out. The taser is only for when you genuinely have to, and only after the warning." },
+    { cat: "Metal detector", q: "A person goes past the metal detector after being asked to go back. Nobody gave them the warning. What is it?", o: ["1.7 only", "1.7 and 3.2", "3.2 only", "1.11"], why: "Going past after being asked to go back is 1.7. A 3.2 is only added if the warning was given." },
+    { cat: "Metal detector", q: "A person goes past the metal detector after you gave them the warning and asked them to go back. What is it?", o: ["1.7 and 3.2", "1.7 only", "3.2 only", "1.12"], why: "It is a 1.7, and because the warning was given it is also a 3.2." },
+    { cat: "Metal detector", q: "Another officer gave the warning, not you. The person still goes past the metal detector. Does the 3.2 count?", o: ["Yes, as long as you or someone else gave the warning", "No, only if you gave it yourself", "No, 3.2 is never used on Floor 1", "Only if a suited officer gave it"], why: "The 3.2 counts if you told them the warning or someone else did." },
+    { cat: "Metal detector", q: "Who can give a 1.7?", o: ["Only a vested officer", "Any badged officer", "Unbadged officers", "Anyone on Floor 1"], why: "Only a vested officer can give a 1.7." },
+    { cat: "Metal detector", q: "You have your badge but no vest, and someone needs a 1.7. What do you do?", o: ["Call a supervisor or a vested officer over", "Issue the 1.7 yourself", "Change it to a 3.2", "Let them walk through"], why: "Only a vested officer can give a 1.7, so call a supervisor or a vested officer over." },
+    { cat: "1.11 and 1.12", q: "Where can 1.11 and 1.12 be given?", o: ["Only in the red zone", "Anywhere in the city", "Only on Floor 1", "Only in the green zone"], why: "1.11 and 1.12 can only be given in the red zone." },
+    { cat: "1.11 and 1.12", q: "What must you add when you give a 1.11 or 1.12?", o: ["A description with the reason why you added it", "Nothing extra", "A second violation", "Your badge number only"], why: "1.11 and 1.12 must have a description: the reason why you added it." },
+    { cat: "1.11 and 1.12", q: "Which is a good description for a 1.11 or 1.12?", o: ["He murdered or shot an officer in a red zone", "Bad player", "1.11", "He was annoying on Floor 1"], why: "The description gives the reason, like: he murdered or shot an officer in a red zone." },
+    { cat: "1.11 and 1.12", q: "Someone kills another player outside the red zone. Can you give them a 1.11?", o: ["No, 1.11 is only for the red zone", "Yes, anywhere", "Yes, if you add a description", "Yes, if a badged officer agrees"], why: "1.11 and 1.12 can only be given in the red zone." },
+    { cat: "Leaving PD", q: "You are a badged officer. When can you leave PD through the front door?", o: ["Only when a suited officer or above gives you permission", "Any time you like", "When another badged officer says so", "When Floor 1 is quiet"], why: "You must not leave PD from the front door at any time unless a suited officer or above has given you permission." },
+    { cat: "Leaving PD", q: "Who can you leave PD with?", o: ["A vested or suited officer", "Another badged officer", "An unbadged officer", "Anyone in PD uniform"], why: "Only go out with a vested or suited officer, never with just another badged or unbadged officer." },
+    { cat: "Leaving PD", q: "Another badged officer asks you to go out with them, just the two of you. What do you do?", o: ["Stay. You can only go with a vested or suited officer", "Go, two badges is enough", "Go, but come back quickly", "Go out the front door one at a time"], why: "Do not leave PD with just another badged officer. Only a vested or suited officer can take you." },
+    { cat: "Leaving PD", q: "An unbadged officer wants to leave PD with you. Is that allowed?", o: ["No", "Yes", "Yes, if you are quick", "Yes, through the front door only"], why: "Do not leave PD with just an unbadged officer. Only go with a vested or suited officer." },
+    { cat: "Leaving PD", q: "You want to leave from the garage on a 10-12 (ride along). Who can you go with?", o: ["A vested or suited officer", "Another badged officer", "An unbadged officer", "Anyone, the garage has no rules"], why: "Leaving from the garage on a 10-12 follows the same rule: you cannot leave with another badged officer, only with a vested or suited officer." },
+    { cat: "1.11 and 1.12", q: "What is violation 1.11?", o: ["Murder: intentionally and unlawfully killing another person", "Trespassing on a restricted area", "Shooting in public", "Disobeying a lawful order"], why: "1.11 is Murder. It can only be given in the red zone and needs a description." },
+    { cat: "1.11 and 1.12", q: "What is violation 1.12?", o: ["Assault on a public servant on duty", "Murder", "Resisting arrest", "Insulting an officer"], why: "1.12 is Assault on a Public Servant on Duty: attacking an on-duty police officer, medic or soldier. Red zone only, with a description." },
+    { cat: "Office area", q: "When can an officer be in the office area?", o: ["Only when a suited officer has instructed them to", "Any time they like", "When Floor 1 is quiet", "When another badged officer invites them"], why: "At any time, no officer should be in the office area unless instructed by a suited officer." },
+    { cat: "PD6", q: "What can you be given for breaking any of the mandatory badge rules?", o: ["A PD6", "A 1.7", "A 10-37", "Nothing, they are only advice"], why: "If any of these rules are broken, a PD6 can be given." },
+    { cat: "PD6", q: "What is PD Rule 6, and what is the punishment?", o: ["Not following orders of superiors: 1 reprimand", "Poor roleplay: 1 warning", "Attacking civilians: dismissal", "Using personal vehicles: 1 warning"], why: "PD6 is non-observance of subordination, not following orders of superiors in rank. The punishment is 1 reprimand." },
+    { cat: "Breaks", q: "Where are you allowed to dance?", o: ["Not on Floor 0 or Floor 1", "On Floor 1 by the metal detectors", "On Floor 0", "Anywhere in PD"], why: "Do not dance on Floor 0 or Floor 1." },
+    { cat: "Breaks", q: "You want to take a break. Where do you go?", o: ["The Floor 2 break room", "Floor 0", "Floor 1", "The office area"], why: "For a break, go to the Floor 2 break room, not Floor 0 or Floor 1." },
+    { cat: "Breaks", q: "What can happen if you are AFK?", o: ["You can get a reprimand", "Nothing", "You get extra XP", "You get a vest"], why: "Being AFK can result in a reprimand too." }
   ];
 
   /* ---------- Helpers ---------- */
@@ -168,6 +199,10 @@
       var k = pick(KNOW);
       return mcq(k.cat, esc(k.q), k.o[0], k.o.slice(1), k.why, "k" + KNOW.indexOf(k));
     },
+    badge: function () {
+      var k = pick(BADGE);
+      return mcq(k.cat, esc(k.q), k.o[0], k.o.slice(1), k.why, "b" + BADGE.indexOf(k));
+    },
     scene: function () {
       var s = pick(SCENES);
       return { type: "scene", cat: "Scene", q: s.text, answer: s.codes.slice(), why: s.why, id: "s" + SCENES.indexOf(s) };
@@ -176,7 +211,7 @@
 
   var MODES = [
     { id: "mix", name: "Random Mix", tone: "gold", icon: "shuffle", count: 10, blurb: "10 random questions from everything: scenes, violations, radio and procedures.",
-      makers: ["scene", "scene", "scene", "violName", "violCode", "violMins", "radioMeaning", "radioCode", "know", "know"] },
+      makers: ["scene", "scene", "scene", "violName", "violCode", "violMins", "radioMeaning", "radioCode", "know", "badge"] },
     { id: "scene", name: "Scene Challenge", tone: "red", icon: "siren", count: 8, blurb: "Read what happened and pick every violation that applies. Like a real call.",
       makers: ["scene"] },
     { id: "viol", name: "Violation Codes", tone: "blue", icon: "book", count: 10, blurb: "Codes, names and minutes for all 25 violations.",
@@ -185,6 +220,8 @@
       makers: ["radioMeaning", "radioCode"] },
     { id: "know", name: "Procedures & Ranks", tone: "purple", icon: "badge", count: 10, blurb: "Traffic stops, arrests, PD rules, getting your badge and the chain of command.",
       makers: ["know"] },
+    { id: "badge", name: "Badge Rules", tone: "gold", icon: "star", count: 10, blurb: "The mandatory rules once you get your badge: Floor 1, the metal detector, leaving PD, the office area and breaks.",
+      makers: ["badge"] },
     { id: "speed", name: "Speed Round", tone: "green", icon: "timer", count: 0, seconds: 60, blurb: "60 seconds. Answer as many as you can. Wrong answers cost you time.",
       makers: ["violName", "violCode", "radioMeaning", "radioCode", "violMins"] }
   ];
@@ -195,6 +232,7 @@
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
     radio: '<rect x="5" y="8" width="14" height="13" rx="2"/><path d="M9 8 15 3M9 13h6M9 17h3"/>',
     badge: '<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z"/>',
     timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'
   };
   function icon(name) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + "</svg>"; }
@@ -503,5 +541,8 @@
     else if (e.key === "Enter" && state.answered) { var nb = $(".quiz-next", app); if (nb && document.activeElement !== nb) { e.preventDefault(); nb.click(); } }
   });
 
-  showMenu();
+  /* quiz.html?quiz=badge opens that quiz straight away */
+  var want = /[?&]quiz=([a-z]+)/.exec(location.search);
+  if (want && MODES.some(function (m) { return m.id === want[1]; })) start(want[1]);
+  else showMenu();
 })();
