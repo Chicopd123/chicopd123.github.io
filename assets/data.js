@@ -124,6 +124,9 @@ CHICO.violations = [
 CHICO.extraMacros = {
   "1.5": [
     ["/me ISSUE 1.5.1 THEFT OR ATTEMPTED THEFT OF PRIVATE PROPERTY {+20MIN} FELONY", "When someone robs or attempts to rob an ATM machine."]
+  ],
+  "3.4": [
+    ["/me ISSUE 3.4.1 SPEEDING (AUTOMATICALLY RECORDED BY A SPEED CAMERA DRONE) {FINE}", "Speeding caught automatically by a speed camera drone. The punishment is a fine."]
   ]
 };
 
@@ -137,17 +140,17 @@ CHICO.violationMacro = function (group, item) {
    many: true means the rank has too many officers to list by name. */
 CHICO.command = [
   { tier: "Command staff", tone: "gold", ranks: [
-    { rank: "Chief Federal General", short: "CFG", insignia: "stars5", people: ["Megan Geeta"],
+    { rank: "Chief Federal General", short: "CFG", insignia: "stars5", people: ["Tank Brazy"],
       about: "Above everyone in Chico PD. Handles promotions and firing, decides who joins the PD and sets the rules." },
-    { rank: "Deputy Federal General", short: "DFG", insignia: "stars4", people: ["Lex Dagreat", "Tank Brazy"],
+    { rank: "Deputy Federal General", short: "DFG", insignia: "stars4", people: ["Lex Dagreat", "Dan Beans"],
       about: "Second in charge, with almost the same powers as the Chief. Can promote, fire and approve vacations (time off) for officers." }
   ] },
   { tier: "General officers", tone: "purple", ranks: [
-    { rank: "Colonel General", short: "CG", insignia: "stars3", people: ["Dan Beans", "Rachael Adlyn"],
+    { rank: "Colonel General", short: "CG", insignia: "stars3", people: ["Rachael Adlyn", "Kryptic Khaos"],
       about: "Can put officers into uniform and appoint leaders. Oversees the generals below and deals with serious complaints." },
-    { rank: "Lieutenant General", short: "LG", insignia: "stars2", people: ["Kryptic Khaos", "Big Papabear", "Diggy Rogers"],
+    { rank: "Lieutenant General", short: "LG", insignia: "stars2", people: ["Mrs Dagreat", "Bullhead Jackson"],
       about: "Keeps the department running day to day: training standards, events and how officers behave on duty." },
-    { rank: "Major General", short: "MG", insignia: "stars1", people: ["Kyler Random", "MG Smooth", "John Gibbs", "Sarah Warwick", "Miss Smith", "Billy Jackson", "Bronx Baby", "Lonno Rampa", "Kevin Alcala", "Mrs Dagreat", "Dr Satan", "Leah Gibbs", "Shellz Hunter", "Thomas Miller", "Jayden Lucious", "Bones Brazy", "Monster Bud"],
+    { rank: "Major General", short: "MG", insignia: "stars1", people: ["Harry Stark", "Billy Jackson", "Miss Smith", "MG Smooth", "Lonno Rampa", "Shellz Hunter", "Chaddabeer Yogi", "Bones Brazy", "Sarah Warwick", "Capri Jackson", "Bronx Baby", "Niq Babii", "Jayden Lucious", "Monster Bud", "Thomas Miller", "Ridge Way", "Leah Gibbs", "Roy Bakerjr", "Dr Satan", "Kyler Random"],
       about: "Supervisors, and usually high up in the units." }
   ] },
   { tier: "Field officers", tone: "blue", ranks: [
